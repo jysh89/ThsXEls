@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Class X Electronics — Full Block 1 &amp; Block 2 (Kerala THS 2024)</title>
+<style>
+  :root {
+    --bg: #040914;
+    --bg2: #0a1120;
+    --card: #0f172a;
+    --card-alt: #162238;
+    --border: #1e293b;
+    --border-bright: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --cyan-dim: rgba(34, 211, 238, 0.14);
+    --emerald: #34d399;
+    --emerald-dim: rgba(52, 211, 153, 0.14);
+    --amber: #fbbf24;
+    --amber-dim: rgba(251, 191, 36, 0.14);
+    --rose: #f43f5e;
+    --rose-dim: rgba(244, 63, 94, 0.15);
+    --purple: #a78bfa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(34,211,238,0.10), transparent 36%),
+      radial-gradient(circle at 88% 85%, rgba(52,211,153,0.08), transparent 38%),
+      linear-gradient(rgba(30,41,59,0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,41,59,0.16) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Header & Top Block Switcher */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(4, 9, 20, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px 18px 8px;
+  }
+  .brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .brand-title {
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .brand-title span { color: var(--cyan); }
+  .block-switcher {
+    display: flex;
+    gap: 6px;
+    background: var(--bg2);
+    padding: 4px;
+    border-radius: 14px;
+    border: 1px solid var(--border-bright);
+  }
+  .block-btn {
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .block-btn.active {
+    background: linear-gradient(135deg, var(--cyan), var(--emerald));
+    color: #03111f;
+    box-shadow: 0 0 16px rgba(34,211,238,0.35);
+  }
+
+  .tabs-wrap {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+  }
+  .tabs-wrap::-webkit-scrollbar { height: 5px; }
+  .tabs-wrap::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 99px; }
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 7px 13px;
+    border-radius: 11px;
+    border: 1px solid var(--border-bright);
+    background: var(--card);
+    color: #cbd5e1;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { border-color: var(--cyan); color: #fff; }
+  .tab-btn.active {
+    background: var(--cyan);
+    color: #041220;
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(34,211,238,0.3);
+  }
+  .tab-btn.exp-active {
+    background: var(--emerald);
+    color: #031a13;
+    border-color: var(--emerald);
+    box-shadow: 0 0 14px rgba(52,211,153,0.3);
+  }
+
+  /* Layout */
+  main { max-width: 1400px; margin: 0 auto; padding: 20px 18px 60px; }
+  .block-pane { display: none; }
+  .block-pane.active { display: block; }
+  .section-pane { display: none; animation: fadeIn 0.25s ease; }
+  .section-pane.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero {
+    background: linear-gradient(135deg, #0f172a, #0a1120);
+    border: 1px solid var(--border-bright);
+    border-radius: 20px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--cyan-dim);
+    color: var(--cyan);
+    border: 1px solid rgba(34,211,238,0.35);
+    margin-bottom: 8px;
+  }
+  .badge.green { background: var(--emerald-dim); color: var(--emerald); border-color: rgba(52,211,153,0.35); }
+  .badge.amber { background: var(--amber-dim); color: var(--amber); border-color: rgba(251,191,36,0.42); }
+  .badge.rose { background: var(--rose-dim); color: var(--rose); border-color: rgba(244,63,94,0.42); }
+  .hero h2 { font-size: clamp(1.35rem, 2.6vw, 2rem); font-weight: 900; color: #fff; margin-bottom: 6px; }
+  .hero p { font-size: 0.96rem; color: #cbd5e1; max-width: 980px; }
+
+  .jump-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+  }
+  .jump-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-bright);
+    background: var(--card);
+    color: #cbd5e1;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .jump-pill:hover { border-color: var(--cyan); color: var(--cyan); }
+  .jump-pill.quiz-pill { background: var(--amber-dim); border-color: rgba(251,191,36,0.45); color: var(--amber); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+  @media (max-width: 920px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+    margin-bottom: 16px;
+    scroll-margin-top: 135px;
+  }
+  .grid-2 .card, .grid-3 .card { margin-bottom: 0; }
+  .card h3 { font-size: 1.12rem; font-weight: 800; color: #fff; margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .sec-num {
+    display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 8px;
+    background: var(--cyan-dim); border: 1px solid rgba(34,211,238,0.35);
+    color: var(--cyan); font-family: ui-monospace, monospace; font-size: 0.8rem; font-weight: 900;
+  }
+  .sec-num.exp { background: var(--emerald-dim); border-color: rgba(52,211,153,0.4); color: var(--emerald); }
+  .card h4 { font-size: 0.94rem; font-weight: 800; color: var(--emerald); margin: 10px 0 4px; }
+  .card p, .card li { font-size: 0.93rem; color: #cbd5e1; }
+  .card ul, .card ol { padding-left: 20px; display: grid; gap: 5px; }
+
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .cyan { color: var(--cyan); }
+  .emerald { color: var(--emerald); }
+  .amber { color: var(--amber); }
+  .rose { color: var(--rose); }
+
+  .formula {
+    display: inline-block; margin: 5px 6px 0 0; padding: 5px 11px; border-radius: 9px;
+    background: var(--bg); border: 1px solid rgba(34,211,238,0.45);
+    color: var(--cyan); font-family: ui-monospace, monospace; font-weight: 800; font-size: 0.88rem;
+  }
+
+  /* Fact-Check Alert Box */
+  .alert-box {
+    background: linear-gradient(135deg, rgba(251,191,36,0.12), rgba(244,63,94,0.10));
+    border: 2px solid var(--amber);
+    border-radius: 16px;
+    padding: 15px 18px;
+    margin: 14px 0;
+    box-shadow: 0 0 18px rgba(251,191,36,0.10);
+  }
+  .alert-box.verified {
+    background: linear-gradient(135deg, rgba(52,211,153,0.12), rgba(34,211,238,0.08));
+    border-color: var(--emerald);
+  }
+  .alert-box h4 { color: var(--amber); font-size: 0.96rem; font-weight: 900; margin-bottom: 5px; }
+  .alert-box.verified h4 { color: var(--emerald); }
+  .alert-box p, .alert-box li { color: #fef3c7; font-size: 0.91rem; }
+  .alert-box.verified p, .alert-box.verified li { color: #d1fae5; }
+
+  /* Simulator & SVG Containers */
+  .sim-box {
+    background: linear-gradient(180deg, #0a1120, #060a14);
+    border: 1px solid rgba(34,211,238,0.35);
+    border-radius: 15px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+  .fig-box {
+    background: #060a14;
+    border: 1px solid var(--border-bright);
+    border-radius: 14px;
+    padding: 12px;
+    margin-top: 10px;
+    text-align: center;
+  }
+  .fig-box svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  .fig-cap { font-size: 0.78rem; font-weight: 700; color: var(--cyan); margin-top: 6px; }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 8px 0; }
+  .btn {
+    padding: 7px 13px; border-radius: 10px; border: 1px solid var(--border-bright);
+    background: var(--card-alt); color: #fff; font-weight: 700; font-size: 0.84rem;
+    cursor: pointer; transition: all 0.18s;
+  }
+  .btn:hover { border-color: var(--cyan); }
+  .btn.active, .btn.primary { background: var(--cyan); color: #041220; border-color: var(--cyan); }
+  .btn.green { background: var(--emerald); color: #041812; border-color: var(--emerald); }
+  .btn.danger { background: var(--rose-dim); color: var(--rose); border-color: var(--rose); }
+  input[type="range"] { accent-color: var(--cyan); cursor: pointer; }
+  input[type="number"] {
+    background: var(--bg); color: #fff; border: 1px solid var(--border-bright);
+    border-radius: 8px; padding: 6px 10px; width: 90px; font-family: ui-monospace, monospace; font-weight: 700;
+  }
+
+  canvas {
+    width: 100%; height: auto; display: block;
+    background: #040914; border: 1px solid var(--border-bright); border-radius: 11px;
+  }
+
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-bright); margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 0.89rem; }
+  th { background: var(--bg2); color: var(--cyan); text-align: left; padding: 9px 12px; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  td { padding: 9px 12px; border-top: 1px solid var(--border); color: #e2e8f0; }
+
+  .led {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: #1e293b; border: 3px solid #334155;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, monospace; font-weight: 900; font-size: 1rem; color: #64748b;
+    transition: all 0.2s;
+  }
+  .led.on {
+    background: radial-gradient(circle at 35% 35%, #a7f3d0, #10b981 55%, #047857);
+    border-color: #6ee7b7; color: #032016; box-shadow: 0 0 18px #10b981;
+  }
+  .led.red-on {
+    background: radial-gradient(circle at 35% 35%, #fecdd3, #f43f5e 55%, #9f1239);
+    border-color: #fda4af; color: #fff; box-shadow: 0 0 18px #f43f5e;
+  }
+  .seg { fill: #18233a; transition: fill 0.16s, filter 0.16s; }
+  .seg.on { fill: #34d399; filter: drop-shadow(0 0 7px #34d399); }
+
+  /* Quiz Section */
+  .quiz-section {
+    background: linear-gradient(135deg, #0f172a, #0a1120);
+    border: 1px solid rgba(251,191,36,0.42);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-top: 18px;
+    scroll-margin-top: 135px;
+  }
+  .quiz-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .quiz-header h3 { font-size: 1.15rem; font-weight: 900; color: var(--amber); margin: 0; }
+  .quiz-item { background: var(--bg2); border: 1px solid var(--border-bright); border-radius: 13px; padding: 13px 15px; margin-bottom: 10px; }
+  .quiz-q { font-weight: 800; color: #fff; font-size: 0.94rem; margin-bottom: 8px; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 7px; }
+  .quiz-opt {
+    padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border-bright);
+    background: var(--card); color: #e2e8f0; font-weight: 700; font-size: 0.86rem;
+    cursor: pointer; text-align: left; transition: all 0.16s;
+  }
+  .quiz-opt:hover { border-color: var(--cyan); }
+  .quiz-opt.correct { background: rgba(52,211,153,0.2); border-color: var(--emerald); color: #a7f3d0; }
+  .quiz-opt.wrong { background: rgba(244,63,94,0.2); border-color: var(--rose); color: #fecdd3; }
+  .quiz-exp { margin-top: 8px; padding: 7px 10px; border-radius: 8px; font-size: 0.84rem; display: none; }
+
+  .qa-item {
+    background: var(--bg2); border: 1px solid var(--border-bright); border-radius: 12px;
+    padding: 12px 15px; margin-bottom: 9px;
+  }
+  .qa-item strong { color: var(--cyan); }
+
+  .hw-part {
+    cursor: pointer; transition: all 0.18s;
+  }
+  .hw-part:hover { filter: brightness(1.3); }
+
+  footer {
+    text-align: center; padding: 18px; font-size: 0.8rem; color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-row">
+      <div class="brand-title">⚡ Class X Electronics — <span>Block 1 &amp; Block 2 Complete Suite</span></div>
+      <div class="block-switcher">
+        <button class="block-btn active" data-block="block1">📘 Block 1: Trade Theory</button>
+        <button class="block-btn" data-block="block2">🔧 Block 2: Workshop Practice</button>
+      </div>
+    </div>
+
+    <!-- BLOCK 1 TABS -->
+    <nav class="tabs-wrap" id="b1-tabs">
+      <button class="tab-btn active" data-target="ch1">Ch 1: Amplifiers</button>
+      <button class="tab-btn" data-target="ch2">Ch 2: Oscillators</button>
+      <button class="tab-btn" data-target="ch3">Ch 3: Inverter &amp; UPS</button>
+      <button class="tab-btn" data-target="ch4">Ch 4: Radio &amp; TV</button>
+      <button class="tab-btn" data-target="ch5">Ch 5: Satellite &amp; Mobile</button>
+      <button class="tab-btn" data-target="ch6">Ch 6: Logic Circuits</button>
+      <button class="tab-btn" data-target="ch7">Ch 7: Computer</button>
+      <button class="tab-btn" data-target="ch8">Ch 8: Robotics</button>
+      <button class="tab-btn" data-target="final-quiz-tab">Final Quiz (10)</button>
+    </nav>
+
+    <!-- BLOCK 2 TABS -->
+    <nav class="tabs-wrap" id="b2-tabs" style="display:none;">
+      <button class="tab-btn exp-active" data-target="exp1">Exp 1: CE Amp</button>
+      <button class="tab-btn" data-target="exp2">Exp 2: LM386</button>
+      <button class="tab-btn" data-target="exp3">Exp 3: PA System</button>
+      <button class="tab-btn" data-target="exp4">Exp 4: RC Osc</button>
+      <button class="tab-btn" data-target="exp5">Exp 5: Astable</button>
+      <button class="tab-btn" data-target="exp6">Exp 6: Inverter</button>
+      <button class="tab-btn" data-target="exp7">Exp 7: UPS</button>
+      <button class="tab-btn" data-target="exp8">Exp 8: FM Mod</button>
+      <button class="tab-btn" data-target="exp9">Exp 9: Satellite</button>
+      <button class="tab-btn" data-target="exp10">Exp 10: Univ Gates</button>
+      <button class="tab-btn" data-target="exp11">Exp 11: 7490 Counter</button>
+      <button class="tab-btn" data-target="exp12">Exp 12: PC Hardware</button>
+      <button class="tab-btn" data-target="exp13">Exp 13: Proteus</button>
+      <button class="tab-btn" data-target="exp14">Exp 14: HWR Sim</button>
+      <button class="tab-btn" data-target="exp15">Exp 15: Street Light</button>
+      <button class="tab-btn" data-target="projects-tab">Projects &amp; Model Q&amp;A</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================================================================== -->
+<!-- BLOCK 1: TRADE THEORY (CHAPTERS 1–8 + FINAL QUIZ)                     -->
+<!-- ===================================================================== -->
+<div id="block1" class="block-pane active">
+
+  <!-- CH 1: AMPLIFIERS -->
+  <section id="ch1" class="section-pane active">
+    <div class="hero">
+      <span class="badge">Block 1 • Module I • Chapter 1 (Pages 5–12)</span>
+      <h2>Amplifiers — Turning Whispers into Roars</h2>
+      <p>Complete textbook sections (1.1–1.8), potential divider biasing, CE amplifier 180° phase shift, frequency response, and PA system.</p>
+    </div>
+    <div class="jump-bar">
+      <a class="jump-pill" href="#ch1-1">1.1 Intro</a>
+      <a class="jump-pill" href="#ch1-2">1.2 Biasing</a>
+      <a class="jump-pill" href="#ch1-3">1.3 Single Stage CE</a>
+      <a class="jump-pill" href="#ch1-4">1.4 Parameters</a>
+      <a class="jump-pill" href="#ch1-5">1.5 Classification</a>
+      <a class="jump-pill" href="#ch1-6">1.6 PA System</a>
+      <a class="jump-pill quiz-pill" href="#ch1-quiz">📝 Ch 1 Quiz</a>
+    </div>
+    <div id="ch1-1" class="card">
+      <h3><span class="sec-num">1.1</span> Introduction</h3>
+      <p>An <strong>amplifier</strong> increases the voltage, current, or power of a weak signal (<strong>amplification</strong>). Active devices used: <strong>BJT, FET, MOSFET, and ICs</strong>.</p>
+    </div>
+    <div id="ch1-2" class="card">
+      <h3><span class="sec-num">1.2</span> Transistor Biasing (Potential Divider Bias)</h3>
+      <p>Keeping the transistor in the <strong>Active Region</strong> (EB forward biased, CB reverse biased) using DC supply ensures distortion-free, stable output, thermal stability, and gain control. <strong>R1 &amp; R2</strong> form the voltage divider; <strong>RE</strong> gives thermal stability.</p>
+    </div>
+    <div id="ch1-3" class="card">
+      <h3><span class="sec-num">1.3</span> Single Stage CE Amplifier (180° Phase Shift)</h3>
+      <ul>
+        <li><strong>Cin &amp; Cout:</strong> Coupling capacitors (pass AC, block DC). <strong>CE:</strong> Emitter bypass capacitor.</li>
+        <li><strong>Phase Shift:</strong> Positive input half-cycle → IB rises → IC (= β·IB) rises → drop across RC rises → output voltage drops → <strong>180° inverted amplified wave</strong>.</li>
+      </ul>
+      <div class="sim-box">
+        <div class="controls">
+          <button class="btn primary" id="b1-amp-toggle">Signal: ON</button>
+          <label style="font-size:0.86rem;font-weight:700;">Gain (β): <span id="b1-amp-gval" class="emerald mono">3.0×</span> <input type="range" id="b1-amp-g" min="1" max="4.5" step="0.1" value="3"></label>
+        </div>
+        <canvas id="b1-amp-canvas" width="900" height="170"></canvas>
+      </div>
+    </div>
+    <div id="ch1-4" class="card">
+      <h3><span class="sec-num">1.4</span> Parameters</h3>
+      <span class="formula">Gain = Output / Input</span>
+      <span class="formula">β = I<sub>C</sub> / I<sub>B</sub></span>
+      <span class="formula">Bandwidth = f<sub>2</sub> − f<sub>1</sub> (at 70.7% / 0.7071 G<sub>m</sub>)</span>
+    </div>
+    <div id="ch1-5" class="card">
+      <h3><span class="sec-num">1.5</span> Classification</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Voltage Amplifier</th><th>Power Amplifier</th></tr></thead>
+        <tbody>
+          <tr><td>Small signal / Driver • RC coupling • High Zout • Low distortion • No heat sink</td><td>Large signal / Output • Transformer coupling • Low Zout • High distortion • With heat sink</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div id="ch1-6" class="card">
+      <h3><span class="sec-num">1.6</span> Public Address (PA) System</h3>
+      <p><strong>Mic → Mixer → Voltage Amplifier → Power Amplifier → Loudspeakers</strong>. Popular IC Amplifiers: <strong>LM386, LM741, LA4440</strong>.</p>
+    </div>
+    <div id="ch1-quiz" class="quiz-section"></div>
+  </section>
+
+  <!-- CH 2: OSCILLATORS -->
+  <section id="ch2" class="section-pane">
+    <div class="hero">
+      <span class="badge">Block 1 • Module I • Chapter 2 (Pages 13–18)</span>
+      <h2>Oscillators — Making AC Waves from DC</h2>
+      <p>Positive feedback, damped vs undamped waves, RC Phase Shift (3×60°+180°=360°), Crystal, and Astable Multivibrator.</p>
+    </div>
+    <div id="ch2-1" class="card">
+      <h3><span class="sec-num">2.1–2.2</span> Basics &amp; Positive Feedback</h3>
+      <p>An oscillator converts <strong>DC power into AC power</strong> with <strong>no external input</strong> using <strong>Positive Feedback</strong> to sustain <strong>undamped</strong> oscillations.</p>
+      <div class="sim-box">
+        <div class="controls">
+          <button class="btn active b1-osc-m" data-m="undamped">Undamped Sine</button>
+          <button class="btn b1-osc-m" data-m="damped">Damped Wave</button>
+          <button class="btn b1-osc-m" data-m="square">Square Wave</button>
+        </div>
+        <canvas id="b1-osc-canvas" width="900" height="165"></canvas>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3><span class="sec-num">2.4</span> RC Phase Shift</h3><p>3 RC sections (60° each = 180°) + CE amp (180°) = 360°.</p><span class="formula">f = 1 / (2πRC√6)</span></div>
+      <div class="card"><h3><span class="sec-num">2.5</span> Crystal Oscillator</h3><p>Uses quartz crystal <strong>piezoelectric effect</strong> for highest stability.</p><span class="formula">f = Crystal Freq</span></div>
+      <div class="card"><h3><span class="sec-num">2.6</span> Astable Multivibrator</h3><p>Free-running, no stable states; outputs continuous square waves.</p><span class="formula">f = 1 / (0.69RC)</span></div>
+    </div>
+    <div id="ch2-quiz" class="quiz-section"></div>
+  </section>
+
+  <!-- CH 3: INVERTER & UPS -->
+  <section id="ch3" class="section-pane">
+    <div class="hero">
+      <span class="badge">Block 1 • Module I • Chapter 3 (Pages 19–23)</span>
+      <h2>Inverters, UPS &amp; SMPS</h2>
+      <p>DC→AC conversion, Modified/Pure/Solar inverters, Offline vs Online UPS block diagrams, and SMPS.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3><span class="sec-num">3.2–3.3</span> Inverter Types</h3><p>Converts <strong>DC → AC</strong>. Types: <strong>Modified Sine Wave</strong> (general loads), <strong>True/Pure Sine Wave</strong> (medical/sensitive), <strong>Solar Inverter</strong> (Stand-alone, Battery backup, Grid-tie).</p></div>
+      <div class="card"><h3><span class="sec-num">3.4–3.5</span> UPS &amp; SMPS</h3><p><strong>Offline UPS</strong> switches on mains fail. <strong>Online UPS</strong> runs AC→DC→AC continuously (zero switch time). <strong>SMPS</strong> is compact, high-efficiency, with overload protection.</p></div>
+    </div>
+    <div id="ch3-quiz" class="quiz-section"></div>
+  </section>
+
+  <!-- CH 4: RADIO & TV -->
+  <section id="ch4" class="section-pane">
+    <div class="hero">
+      <span class="badge">Block 1 • Module II • Chapter 4 (Pages 24–31)</span>
+      <h2>Radio &amp; Television Communication</h2>
+      <p>Analog vs Digital, AM/FM modulation &amp; demodulation, Radio IF (455 kHz &amp; 10.7 MHz), TV Tx/Rx, CRT/LCD/LED/OLED/QLED.</p>
+    </div>
+    <div class="card">
+      <h3><span class="sec-num">4.1–4.5</span> Key Points</h3>
+      <ul>
+        <li><strong>AM:</strong> Carrier amplitude varies. <strong>FM:</strong> Carrier frequency varies. Human ear range: <strong>20 Hz–20 kHz</strong>.</li>
+        <li><strong>Radio IF:</strong> <span class="formula">AM IF = 455 kHz</span> <span class="formula">FM IF = 10.7 MHz</span></li>
+        <li><strong>TV Tx:</strong> Video = <strong>AM</strong> • Audio = <strong>FM</strong> • Combined in <strong>Combining Network</strong>.</li>
+        <li><strong>Displays:</strong> CRT (vacuum tube) → LCD (fluorescent backlight) → LED (LED backlight) → OLED (self-lit carbon) → QLED (quantum dots).</li>
+      </ul>
+    </div>
+    <div id="ch4-quiz" class="quiz-section"></div>
+  </section>
+
+  <!-- CH 5: SATELLITE & MOBILE -->
+  <section id="ch5" class="section-pane">
+    <div class="hero">
+      <span class="badge">Block 1 • Module II • Chapter 5 (Pages 32–36)</span>
+      <h2>Satellite, Mobile &amp; CCTV Communication</h2>
+      <p>Uplink/Downlink, GEO/MEO/LEO orbits, 1G→5G evolution, GSM/CDMA/LTE/5G NR, and CCTV.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3><span class="sec-num">5.1–5.2</span> Satellite Orbits</h3><p><strong>GEO:</strong> 36,000 km (TV/Comms) • <strong>MEO:</strong> 2k–36k km (GPS) • <strong>LEO:</strong> ≤2,000 km (Observation).</p></div>
+      <div class="card"><h3><span class="sec-num">5.3</span> 1G → 5G</h3><p>1G (Analog voice) → 2G (GSM/SIM, SMS) → 3G (Internet) → 4G (LTE HD) → 5G NR (Massive MIMO, IoT).</p></div>
+      <div class="card"><h3><span class="sec-num">5.4</span> CCTV</h3><p>Closed-Circuit Television: Cameras + 12V SMPS + DVR/HDD + Monitor + Modem/Cloud.</p></div>
+    </div>
+    <div id="ch5-quiz" class="quiz-section"></div>
+  </section>
+
+  <!-- CH 6: LOGIC CIRCUITS -->
+  <section id="ch6" class="section-pane">
+    <div class="hero">
+      <span class="badge">Block 1 • Module II • Chapter 6 (Pages 37–42)</span>
+      <h2>Logic Circuits — Universal Gates &amp; Decade Counter</h2>
+      <p>Boolean Algebra (George Boole), NAND (7400) &amp; NOR (7402) Universal Gates, 7-Segment Display, and IC 7490.</p>
+    </div>
+    <div class="alert-box">
+      <h4>⚠️ Fact-Check Alert: 7446 / 7447 / 7448 Display Driver ICs</h4>
+      <p>The textbook (p. 41) writes <em>"7446 for Common Anode and 7447 for Common Cathode."</em> In real TTL datasheets, <strong>BOTH IC 7446 (30V) and IC 7447 (15V) are Active-LOW drivers for Common Anode (CA)</strong> displays! For <strong>Common Cathode (CC)</strong> displays, use <strong>IC 7448</strong> (Active-HIGH).</p>
+    </div>
+    <div class="card">
+      <h3><span class="sec-num">6.1–6.5</span> Summary</h3>
+      <p><strong>Universal Gates:</strong> NAND (7400) &amp; NOR (7402) can build NOT, AND, and OR. <strong>7-Segment Display:</strong> 7 LEDs (a–g), e.g., FND 507 CA/CC. <strong>IC 7490:</strong> Decade counter counting 0–9 in BCD.</p>
+    </div>
+    <div id="ch6-quiz" class="quiz-section"></div>
+  </section>
+
+  <!-- CH 7: COMPUTER -->
+  <section id="ch7" class="section-pane">
+    <div class="hero">
+      <span class="badge">Block 1 • Module III • Chapter 7 (Pages 43–46)</span>
+      <h2>Computer, Microprocessor &amp; Microcontroller</h2>
+      <p>Input → CPU (CU, ALU, MU) → Output, Primary vs Secondary Memory, Microprocessor vs Microcontroller, Embedded Systems.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3><span class="sec-num">7.2</span> CPU &amp; Memory</h3><p><strong>CU</strong> controls, <strong>ALU</strong> computes, <strong>MU</strong> stores. Primary: RAM, ROM, Cache. Secondary: HDD, SSD.</p></div>
+      <div class="card"><h3><span class="sec-num">7.3–7.4</span> μP vs μC</h3><p><strong>Microprocessor:</strong> standalone CPU (Intel i7, AMD Ryzen). <strong>Microcontroller:</strong> CPU+RAM+ROM+I/O+Timer on 1 chip (ATmega32, Arduino UNO).</p></div>
+      <div class="card"><h3><span class="sec-num">7.5</span> Embedded System</h3><p>Hardware + software for one dedicated job: Smartwatch, Washing Machine, AC, Robots.</p></div>
+    </div>
+    <div id="ch7-quiz" class="quiz-section"></div>
+  </section>
+
+  <!-- CH 8: ROBOTICS -->
+  <section id="ch8" class="section-pane">
+    <div class="hero">
+      <span class="badge">Block 1 • Module III • Chapter 8 (Pages 47–50)</span>
+      <h2>Robotics — Sense, Think &amp; Act</h2>
+      <p>9 Sensor types, Line Follower Robot, ESP32 (Wi-Fi/Bluetooth/USB-C/16MB), and Raspberry Pi mini PC.</p>
+    </div>
+    <div class="card">
+      <h3><span class="sec-num">8.2–8.6</span> Highlights</h3>
+      <p><strong>Sensors (9):</strong> Light, Sound, Temperature, Proximity, Contact, IR Transceiver, Photoresistor (LDR), PIR (motion), Ultrasonic (distance). <strong>ESP32:</strong> Wi-Fi + Bluetooth, Arduino &amp; MicroPython, USB-C, 16 MB flash. <strong>Raspberry Pi:</strong> Single-board mini computer for IoT &amp; image processing.</p>
+    </div>
+    <div id="ch8-quiz" class="quiz-section"></div>
+  </section>
+
+  <!-- FINAL QUIZ TAB -->
+  <section id="final-quiz-tab" class="section-pane">
+    <div class="hero">
+      <span class="badge amber">Block 1 Revision • 10 Mixed MCQs</span>
+      <h2>Final Revision Quiz</h2>
+      <p>Test your mastery across all 8 chapters of Trade Theory.</p>
+    </div>
+    <div id="final-quiz" class="quiz-section" style="margin-top:0;"></div>
+  </section>
+
+</div>
+
+<!-- ===================================================================== -->
+<!-- BLOCK 2: WORKSHOP PRACTICE (EXPERIMENTS 1–15 + PROJECTS & MODEL Q&A)  -->
+<!-- ===================================================================== -->
+<div id="block2" class="block-pane">
+
+  <!-- EXP 1: SINGLE STAGE TRANSISTOR AMPLIFIER -->
+  <section id="exp1" class="section-pane active">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 1 (Pages 52–54)</span>
+      <h2>Single Stage Transistor Amplifier (CE)</h2>
+      <p>Set up a BC107/BC547 CE amplifier at <strong>Vcc = 10 V</strong>, apply <strong>50 mV AC</strong> from 100 Hz to 1 MHz, and measure voltage gain <strong>Av = Vout / Vin</strong>.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="sec-num exp">Exp 1</span> Components &amp; Equipment</h3>
+        <ul>
+          <li><strong>Transistor:</strong> BC107 / BC547 (1)</li>
+          <li><strong>Resistors:</strong> 82 kΩ (R1), 18 kΩ (R2), 3.3 kΩ (RC), 560 Ω (RE), 10 kΩ (RL)</li>
+          <li><strong>Capacitors:</strong> 1 µF/16V × 2 (Cin, Cout), 47 µF/16V × 1 (CE)</li>
+          <li><strong>Equipment:</strong> 0–30V DC supply, DMM, Function Generator, DSO</li>
+        </ul>
+        <div class="alert-box verified">
+          <h4>✅ Fact-Check: "mfd" Notation</h4>
+          <p>The textbook writes <code>1mfd</code> and <code>47mfd</code>. <strong>mfd</strong> is legacy shorthand for <strong>µF (microfarad)</strong> — <em>not</em> millifarad (mF). Always pick <strong>1 µF</strong> and <strong>47 µF</strong> electrolytic capacitors in the lab!</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="sec-num exp">DSO</span> Live Expected Output (180° Inverted)</h3>
+        <div class="controls">
+          <label style="font-size:0.86rem;font-weight:700;">Input Freq: <span id="e1-fval" class="cyan mono">1 kHz</span> <input type="range" id="e1-freq" min="1" max="10" step="1" value="5"></label>
+          <span class="formula" id="e1-gain-tag" style="margin:0;">Mid-band Gain: High</span>
+        </div>
+        <canvas id="e1-canvas" width="520" height="200"></canvas>
+        <div class="fig-cap">Yellow = Vin (50 mV, 0°) • Green = Vout (Amplified, 180° Inverted)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXP 2: POWER AMPLIFIER LM386 -->
+  <section id="exp2" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 2 (Pages 55–56)</span>
+      <h2>Audio Power Amplifier using IC LM386</h2>
+      <p>Assemble a DIP-8 <strong>LM386</strong> power amplifier (0.25W–1W, +5V to +12V, default gain <strong>20×</strong>) driving a 4 Ω speaker.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="sec-num exp">Exp 2</span> Components &amp; Fact-Check</h3>
+        <ul>
+          <li><strong>IC:</strong> LM386 (DIP-8, Pin 6 = +9V, Pin 4 = GND, Pin 5 = Vout, Pin 3 = +Input, Pin 2 = −Input)</li>
+          <li><strong>Potentiometer:</strong> 10 kΩ volume control • <strong>Capacitor:</strong> 47 µF/16V • <strong>Speaker:</strong> 4 Ω</li>
+        </ul>
+        <div class="alert-box">
+          <h4>⚠️ Fact-Check: Output Coupling Capacitor Value</h4>
+          <p>The textbook schematic shows a <strong>47 µF</strong> capacitor on Pin 5 feeding a 4 Ω speaker. That acts as a high-pass filter cutting off bass below ~850 Hz! For rich, full audio in real builds, use <strong>220 µF or 470 µF</strong>.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="sec-num exp">Live</span> Expected Audio Output (Gain = 20×)</h3>
+        <div class="controls">
+          <label style="font-size:0.86rem;font-weight:700;">10 kΩ Volume Pot: <span id="e2-vval" class="emerald mono">70%</span> <input type="range" id="e2-vol" min="0" max="100" value="70"></label>
+        </div>
+        <canvas id="e2-canvas" width="520" height="190"></canvas>
+        <div class="fig-cap">Cyan = Low Audio Input • Emerald = Amplified Speaker Output</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXP 3: PA SYSTEM -->
+  <section id="exp3" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 3 (Pages 57–61)</span>
+      <h2>Public Address (PA) System Setup</h2>
+      <p>Connect Microphones → Mixer → Amplifier → Main, Subwoofer &amp; Stage Monitor speakers using professional connectors.</p>
+    </div>
+    <div class="card">
+      <h3><span class="sec-num exp">Exp 3</span> Animated Signal Flow &amp; Connectors</h3>
+      <div class="controls">
+        <button class="btn green" id="e3-mic-btn">🎤 Speak into Mic: ON</button>
+        <label style="font-size:0.86rem;font-weight:700;">Master Volume: <input type="range" id="e3-master" min="10" max="100" value="75"></label>
+      </div>
+      <canvas id="e3-canvas" width="900" height="140"></canvas>
+      <div class="alert-box verified">
+        <h4>✅ Fact-Check: PA Connectors</h4>
+        <p><strong>XLR</strong> (3-pin balanced, noise-free mics), <strong>TRS</strong> (Tip-Ring-Sleeve line/instruments), and <strong>Speakon</strong> (locking high-power speaker connector) are all accurately described in the textbook!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXP 4: RC PHASE SHIFT OSCILLATOR -->
+  <section id="exp4" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 4 (Pages 62–64)</span>
+      <h2>RC Phase Shift Oscillator</h2>
+      <p>Generate a sustained sine wave using a CE amplifier (180°) + three equal RC sections (3 × 60° = 180°) for 360° total phase shift.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="sec-num exp">Exp 4</span> Textbook Fact-Check Alert</h3>
+        <div class="alert-box">
+          <h4>⚠️ Fact-Check: OCR Typos &amp; Real Frequency</h4>
+          <ul>
+            <li>The component table prints <code>472, 4702</code> — these are OCR typos for <strong>47 kΩ</strong> and <strong>470 Ω</strong>!</li>
+            <li>Table lists <strong>2.2 kΩ</strong> (RC) and <strong>47 µF</strong> (CE), while the schematic shows <strong>1.8 kΩ</strong> and <strong>22 µF</strong>. Both work properly.</li>
+            <li><strong>Real Calculated Frequency:</strong> For R = 4.7 kΩ, C = 0.01 µF:<br><span class="mono cyan">f = 1 / (2π × 4700 × 0.01×10⁻⁶ × √6) ≈ <strong>1.38 kHz</strong></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="sec-num exp">DSO</span> Live Expected Output (~1.38 kHz Sine)</h3>
+        <canvas id="e4-canvas" width="520" height="190"></canvas>
+        <div class="fig-cap">Pure Undamped Sine Wave • f ≈ 1.38 kHz</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXP 5: ASTABLE MULTIVIBRATOR -->
+  <section id="exp5" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 5 (Pages 65–67)</span>
+      <h2>Astable Multivibrator &amp; Dancing Lights</h2>
+      <p>Two cross-coupled BC548 transistors switching ON/OFF continuously with no stable state.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="sec-num exp">Exp 5</span> Components &amp; Fact-Check</h3>
+        <ul>
+          <li><strong>Transistors:</strong> BC548 × 2 • <strong>Resistors:</strong> 1 kΩ × 2, 100 kΩ × 2 • <strong>LEDs:</strong> Red &amp; Green</li>
+          <li><strong>Capacitors:</strong> <strong>0.01 µF</strong> (without LED, high-freq square wave) OR <strong>10 µF</strong> (with LED, ~0.7 Hz visible alternating blink).</li>
+        </ul>
+        <div class="alert-box">
+          <h4>⚠️ Fact-Check: Unused 100 Ω Resistor</h4>
+          <p>The component list includes <code>100Ω</code> resistors, which are <strong>not shown</strong> in the schematic. Also <code>10Mfd</code> means <strong>10 µF</strong>.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="sec-num exp">Live</span> Dual Alternating LEDs &amp; Square Waves</h3>
+        <div class="controls" style="justify-content:center; gap:28px;">
+          <div><span class="led red-on" id="e5-led1">Q1</span> <span style="font-size:0.8rem;">Red LED</span></div>
+          <div><span class="led" id="e5-led2">Q2</span> <span style="font-size:0.8rem;">Green LED</span></div>
+        </div>
+        <canvas id="e5-canvas" width="520" height="160"></canvas>
+        <div class="fig-cap">Anti-Phase Square Waves at Collector 1 (Red) &amp; Collector 2 (Green)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXP 6: SIMPLE INVERTER -->
+  <section id="exp6" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 6 (Pages 68–69)</span>
+      <h2>Simple Push-Pull Inverter (6V DC → 230V AC)</h2>
+      <p>Convert 6V DC battery input into 230V AC using two SL100 NPN transistors and a 6-0-6 center-tapped step-up transformer.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="sec-num exp">Exp 6</span> Critical Fact-Check Alert!</h3>
+        <div class="alert-box">
+          <h4>⚠️ Fact-Check: Two Important Textbook Issues</h4>
+          <ul>
+            <li><strong>"0 W Bulb":</strong> Likely meant a low-wattage <strong>0.5W–5W LED night lamp</strong>.</li>
+            <li><strong>Missing Feedback/Oscillator:</strong> A bare push-pull pair with base resistors tied directly to +6V <strong>will NOT oscillate on its own!</strong> In real life, you must drive T1 &amp; T2 with an <strong>astable multivibrator</strong> (or CD4047 IC) or cross-couple feedback resistors to the opposite collectors.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="sec-num exp">Live</span> Expected 6V DC → 230V AC Switching</h3>
+        <canvas id="e6-canvas" width="520" height="190"></canvas>
+        <div class="fig-cap">Alternating Push-Pull T1/T2 Drive → 230V AC Stepped Output</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXP 7: UPS -->
+  <section id="exp7" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 7 (Pages 70–71)</span>
+      <h2>UPS Installation &amp; VA Rating Calculator</h2>
+      <p>Identify major sections of a 500 VA UPS board (Rectifier, Inverter, Relays, Heat Sink, Fuse, Buzzer) and calculate the right VA rating.</p>
+    </div>
+    <div class="card">
+      <h3><span class="sec-num exp">Exp 7</span> Interactive Load &amp; VA Rating Calculator</h3>
+      <div class="controls">
+        <label style="font-size:0.88rem;font-weight:700;">Total Load (Watts): <input type="number" id="e7-watts" value="300" min="50" max="5000"></label>
+        <label style="font-size:0.88rem;font-weight:700;">Power Factor: <input type="number" id="e7-pf" value="0.8" step="0.05" min="0.5" max="1"></label>
+        <button class="btn primary" id="e7-calc">Calculate UPS</button>
+      </div>
+      <div id="e7-result" style="margin-top:10px; padding:12px 15px; border-radius:12px; background:var(--bg2); border:1px solid var(--border-bright); font-weight:700;"></div>
+      <div class="alert-box verified">
+        <h4>✅ Fact-Check: Textbook VA Example</h4>
+        <p>Textbook computes <code>300W / 0.8 = 375 VA</code>. Adding the <strong>+15% safety margin</strong> gives <code>375 × 1.15 ≈ 431 VA</code>, so selecting a standard <strong>500 VA UPS</strong> is spot-on!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXP 8: FREQUENCY MODULATOR -->
+  <section id="exp8" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 8 (Pages 72–74)</span>
+      <h2>Frequency Modulator using IC NE555</h2>
+      <p>Apply a 5 kHz, 5V modulating sine wave to Pin 5 (Control Voltage) of a 555 astable to vary its output frequency.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="sec-num exp">Exp 8</span> Fact-Check Alert</h3>
+        <div class="alert-box">
+          <h4>⚠️ Fact-Check: Component &amp; Supply Mismatch</h4>
+          <p>The table lists <code>330pF</code> and <code>1N4148</code>, while the circuit diagram shows <strong>C1 = 0.1 µF</strong> and <strong>+5V DC</strong> supply (the procedure mentions +10V). Both 5V and 10V are safe for NE555 (range: 4.5V–16V).</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="sec-num exp">DSO</span> Live Expected FM Output</h3>
+        <canvas id="e8-canvas" width="520" height="190"></canvas>
+        <div class="fig-cap">Yellow = Modulating Signal • Emerald = Frequency Modulated Carrier (Pin 3)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXP 9: SATELLITE COMMUNICATION -->
+  <section id="exp9" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 9 (Page 75)</span>
+      <h2>Satellite Communication Model</h2>
+      <p>Group project: Earth Stations, Dish Antennas, Transponders, Solar Panels, Uplink &amp; Downlink wave animation.</p>
+    </div>
+    <div class="card">
+      <h3><span class="sec-num exp">Exp 9</span> Animated Uplink &amp; Downlink Pulses</h3>
+      <canvas id="e9-canvas" width="900" height="210"></canvas>
+      <div class="fig-cap">Live Pulse Animation: TX Earth Station → (Uplink) → Satellite Transponder → (Downlink) → RX Earth Station</div>
+    </div>
+  </section>
+
+  <!-- EXP 10: UNIVERSAL GATES -->
+  <section id="exp10" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 10 (Pages 76–78)</span>
+      <h2>Implementing NOT, OR &amp; AND using Universal Gates</h2>
+      <p>Use <strong>IC 7400 (Quad NAND)</strong> and <strong>IC 7402 (Quad NOR)</strong> to realize all three basic logic gates.</p>
+    </div>
+    <div class="alert-box">
+      <h4>⚠️ Critical Pinout Fact-Check: IC 7402 (NOR) is Reversed!</h4>
+      <p>On <strong>IC 7400 (NAND)</strong>, pins <strong>1 &amp; 2 are Inputs, pin 3 is Output</strong>. On <strong>IC 7402 (NOR)</strong>, <strong>pin 1 is Output and pins 2 &amp; 3 are Inputs!</strong> Double-check the IC pinout before powering up on your trainer kit.</p>
+    </div>
+    <div class="card">
+      <h3><span class="sec-num exp">Live</span> Interactive Universal Gate Tester</h3>
+      <div class="controls">
+        <button class="btn active e10-gbtn" data-g="NAND">IC 7400 (NAND)</button>
+        <button class="btn e10-gbtn" data-g="NOR">IC 7402 (NOR)</button>
+        <button class="btn" id="e10-a">A: <span class="mono">0</span></button>
+        <button class="btn" id="e10-b">B: <span class="mono">0</span></button>
+        <span class="led on" id="e10-y" style="margin-left:auto;">1</span>
+      </div>
+      <div class="fig-cap" style="text-align:left; margin-top:8px;">Tip: 1 gate = NOT • 2 gates = AND (via NAND) or OR (via NOR) • 3 gates = OR (via NAND) or AND (via NOR).</div>
+    </div>
+  </section>
+
+  <!-- EXP 11: DECADE COUNTER -->
+  <section id="exp11" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 11 (Pages 79–81)</span>
+      <h2>Decade Counter (IC 7490 + IC 7446 + FND 507)</h2>
+      <p>Count 0–9 with a 1 Hz clock pulse driving a Common Anode 7-segment display via BCD-to-7-segment decoder IC 7446.</p>
+    </div>
+    <div class="alert-box verified">
+      <h4>✅ Critical Fact-Check: Exp 11 is CORRECT!</h4>
+      <p><strong>Exp 11 correctly pairs IC 7446 (Active-LOW, 30V open-collector) with the FND 507 Common Anode (CA) display!</strong> (Note: Block 1 Chapter 6 had a typo calling 7447 a CC driver—both <strong>7446 &amp; 7447 are CA drivers</strong>, while <strong>7448</strong> is for Common Cathode.)</p>
+    </div>
+    <div class="card">
+      <h3><span class="sec-num exp">Live</span> Animated 0–9 Decade Counter &amp; BCD Readout</h3>
+      <div style="display:flex; align-items:center; justify-content:space-around; flex-wrap:wrap; gap:20px; padding:12px 0;">
+        <svg viewBox="0 0 110 170" width="110" height="170">
+          <rect id="e11-a" class="seg" x="22" y="10" width="66" height="14" rx="7"/>
+          <rect id="e11-b" class="seg" x="86" y="24" width="14" height="58" rx="7"/>
+          <rect id="e11-c" class="seg" x="86" y="92" width="14" height="58" rx="7"/>
+          <rect id="e11-d" class="seg" x="22" y="146" width="66" height="14" rx="7"/>
+          <rect id="e11-e" class="seg" x="10" y="92" width="14" height="58" rx="7"/>
+          <rect id="e11-f" class="seg" x="10" y="24" width="14" height="58" rx="7"/>
+          <rect id="e11-g" class="seg" x="22" y="78" width="66" height="14" rx="7"/>
+        </svg>
+        <div>
+          <div style="font-size:0.78rem; color:var(--muted); font-weight:700;">BCD OUTPUT (Q<sub>D</sub> Q<sub>C</sub> Q<sub>B</sub> Q<sub>A</sub>)</div>
+          <div class="mono emerald" id="e11-bcd" style="font-size:2.5rem; font-weight:900; letter-spacing:6px;">0000</div>
+          <div style="margin:6px 0 12px; font-size:0.9rem;">Decimal: <strong class="cyan mono" id="e11-dec">0</strong> • Resistors: <strong>7 × 150 Ω</strong></div>
+          <div class="controls">
+            <button class="btn primary" id="e11-step">Clock +1</button>
+            <button class="btn green" id="e11-play">▶ Auto (1 Hz)</button>
+            <button class="btn" id="e11-reset">↺ Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXP 12: COMPUTER HARDWARE -->
+  <section id="exp12" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 12 (Pages 82–83)</span>
+      <h2>Computer Hardware &amp; Ports Explorer</h2>
+      <p>Click any port or motherboard component to inspect its function in the classroom.</p>
+    </div>
+    <div class="card">
+      <div class="controls" id="e12-btns">
+        <button class="btn active" data-info="SMPS: Converts 230V AC mains to regulated +12V, +5V, +3.3V DC for motherboard and drives.">SMPS</button>
+        <button class="btn" data-info="HDMI / VGA / DVI: Display output ports connecting the CPU to a monitor or projector.">HDMI / VGA</button>
+        <button class="btn" data-info="USB 2.0 / 3.0: Universal Serial Bus for keyboard, mouse, pen drives, and Arduino programming.">USB 2.0 / 3.0</button>
+        <button class="btn" data-info="LAN (RJ45 Ethernet): High-speed wired internet/network connection port.">LAN Port</button>
+        <button class="btn" data-info="RAM Slots: Hold volatile primary memory modules for active programs.">RAM Slots</button>
+        <button class="btn" data-info="CPU Socket: Holds the microprocessor (Intel Core / AMD Ryzen) with cooling fan.">CPU Socket</button>
+        <button class="btn" data-info="ROM / BIOS Chip: Stores permanent startup firmware to boot the computer.">ROM Chip</button>
+      </div>
+      <div id="e12-desc" style="margin-top:12px; padding:14px; border-radius:12px; background:var(--bg2); border:1px solid var(--cyan); font-weight:700; color:#e0f2fe;">
+        SMPS: Converts 230V AC mains to regulated +12V, +5V, +3.3V DC for motherboard and drives.
+      </div>
+    </div>
+  </section>
+
+  <!-- EXP 13: PROTEUS SIMULATION -->
+  <section id="exp13" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 13 (Pages 84–88)</span>
+      <h2>Proteus 8 Circuit Simulation Workflow</h2>
+      <p>Step-by-step wizard summary to create a new Schematic &amp; PCB Layout project in Proteus Design Suite 8.</p>
+    </div>
+    <div class="card">
+      <ol>
+        <li><strong>New Project:</strong> File → New Project → choose folder &amp; name (<code>.pdsprj</code>).</li>
+        <li><strong>Schematic Design:</strong> Tick <em>"Create a schematic from the selected template"</em> (e.g., Landscape A4).</li>
+        <li><strong>PCB Layout:</strong> Tick <em>"Create a PCB layout"</em> (Generic Single Layer for school labs, Default for double-layer).</li>
+        <li><strong>Firmware:</strong> Select <em>"No Firmware Project"</em> for analog/basic circuits.</li>
+        <li><strong>Summary → Finish:</strong> Ready to pick components, wire, and simulate!</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- EXP 14: HALF WAVE RECTIFIER SIMULATION -->
+  <section id="exp14" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 14 (Pages 89–94)</span>
+      <h2>Simulation of Half Wave Rectifier (Proteus)</h2>
+      <p>Simulate <strong>VSINE + Diode + 500 Ω Resistor + Ground</strong> and compare AC input with pulsating DC output on an oscilloscope.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="sec-num exp">Exp 14</span> Fact-Check Alert</h3>
+        <div class="alert-box">
+          <h4>⚠️ Fact-Check: Amplitude Unit Typo</h4>
+          <p>The textbook (p. 90) writes <em>"amplitude of 110 ms⁻¹"</em>. That is a typo for <strong>110 V (peak voltage)</strong>! Frequency is <strong>1000 Hz</strong> and load resistor is <strong>500 Ω</strong>.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="sec-num exp">DSO</span> Live AC vs Pulsating DC Trace</h3>
+        <canvas id="e14-canvas" width="520" height="190"></canvas>
+        <div class="fig-cap">Green = AC Input Sine Wave • Red = Pulsating DC Output (Negative half clipped)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXP 15: SMART STREET LIGHT -->
+  <section id="exp15" class="section-pane">
+    <div class="hero">
+      <span class="badge green">Block 2 • Experiment 15 (Pages 95–96)</span>
+      <h2>Smart Street Light using Arduino UNO</h2>
+      <p>Automatically turns an LED <strong>ON</strong> when it gets dark using an LDR voltage divider on pin <strong>A2</strong>.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="sec-num exp">Exp 15</span> Fact-Check Alert</h3>
+        <div class="alert-box">
+          <h4>⚠️ Fact-Check: LDR Spec &amp; ADC Threshold</h4>
+          <p>Textbook lists <code>LDR 5M ohm</code> and threshold <code>LIGHT = 10</code>. Standard GL5528 LDRs are ~10 kΩ in bright light and &gt;1 MΩ in total darkness. With a 10 kΩ divider, a typical dark threshold on Arduino's 0–1023 ADC is <strong>300–500</strong> (not 10).</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="sec-num exp">Live</span> Interactive Day / Night Street Light</h3>
+        <div class="controls">
+          <label style="font-size:0.88rem;font-weight:700;">Ambient Light: <span id="e15-lval" class="cyan mono">180</span> <input type="range" id="e15-light" min="0" max="1023" value="180"></label>
+          <span class="led on" id="e15-led">💡</span>
+        </div>
+        <div id="e15-status" style="margin-top:8px; font-weight:800; color:var(--emerald);">analogRead(A2) = 180 &lt; 350 → DARK! Street Light ON</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS & MODEL QUESTION PAPER -->
+  <section id="projects-tab" class="section-pane">
+    <div class="hero">
+      <span class="badge amber">Block 2 • Pages 96–98</span>
+      <h2>Project Works (12) &amp; Solved THSLC Model Question Paper</h2>
+      <p>All 12 textbook project ideas plus concise solved answers for Part A–D.</p>
+    </div>
+    <div class="card">
+      <h3><span class="sec-num exp">Projects</span> 12 Suggested Project Works</h3>
+      <div class="grid-3" style="margin-bottom:0; font-size:0.89rem;">
+        <div>1. Arduino calculator (4×4 keypad)<br>2. LED emergency light (Solar)<br>3. Line follower Robot<br>4. Home automation</div>
+        <div>5. Smart dustbin<br>6. RFID Door lock system<br>7. Smart traffic light system<br>8. Weather station</div>
+        <div>9. Smart blind stick<br>10. Digital clock with alarm<br>11. Intruder alarm system<br>12. FM Transmitter</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="sec-num exp">Part A</span> Model Question Paper — Solved Answers (1 Mark Each)</h3>
+      <div class="qa-item"><strong>1.</strong> 180° out of phase transistor amplifier: <strong>(a) CE</strong> (Common Emitter)</div>
+      <div class="qa-item"><strong>2.</strong> Highly stable oscillator: <strong>(c) Crystal</strong></div>
+      <div class="qa-item"><strong>3.</strong> Battery DC converted to AC using: <strong>(a) Inverter</strong></div>
+      <div class="qa-item"><strong>4.</strong> <strong>NOT</strong> gate acts as an Inverter.</div>
+      <div class="qa-item"><strong>5.</strong> SIM stands for <strong>Subscriber Identity Module</strong>.</div>
+      <div class="qa-item"><strong>6.</strong> <strong>Microcontroller</strong> is a computer on a single chip.</div>
+      <div class="qa-item"><strong>7–10 Match:</strong> Video Signal → <strong>AM</strong> • Decade Counter → <strong>7490</strong> • SMPS → <strong>Computer</strong> • OR Gate → <strong>7432</strong></div>
+    </div>
+    <div class="card">
+      <h3><span class="sec-num exp">Part B</span> Short Answers (2 Marks Each)</h3>
+      <div class="qa-item"><strong>11. Gain:</strong> Ratio of output signal to input signal (unitless). <code>Gain = Output / Input</code>; CE current gain <code>β = IC / IB</code>.</div>
+      <div class="qa-item"><strong>12. Demodulation:</strong> Extracting the low-frequency message signal from the modulated carrier. Types: <strong>AM Demodulation</strong> &amp; <strong>FM Demodulation</strong>.</div>
+      <div class="qa-item"><strong>13. Universal Gates:</strong> Gates that can build all other logic gates. Examples: <strong>NAND (7400)</strong> and <strong>NOR (7402)</strong>.</div>
+      <div class="qa-item"><strong>14. Piezoelectric Effect:</strong> Quartz crystals vibrate at a fixed natural frequency when AC voltage is applied (and vice versa).</div>
+      <div class="qa-item"><strong>15. Microcontroller:</strong> Small computer on a single chip (CPU+RAM+ROM+I/O+Timer). Examples: <strong>ATmega32, Arduino UNO</strong>.</div>
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+<footer>
+  Class X Electronics Trade — Block 1 &amp; Block 2 Complete Classroom Suite • Kerala THS Revised Curriculum 2024
+</footer>
+
+<script>
+// ================= TOP BLOCK & TAB SWITCHING =================
+const blockBtns = document.querySelectorAll('.block-btn');
+const b1Tabs = document.getElementById('b1-tabs');
+const b2Tabs = document.getElementById('b2-tabs');
+
+blockBtns.forEach(btn => btn.addEventListener('click', () => {
+  const blk = btn.dataset.block;
+  blockBtns.forEach(b => b.classList.toggle('active', b === btn));
+  document.getElementById('block1').classList.toggle('active', blk === 'block1');
+  document.getElementById('block2').classList.toggle('active', blk === 'block2');
+  b1Tabs.style.display = blk === 'block1' ? 'flex' : 'none';
+  b2Tabs.style.display = blk === 'block2' ? 'flex' : 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}));
+
+function wireTabs(navEl, paneContainerId, activeCls) {
+  const btns = navEl.querySelectorAll('.tab-btn');
+  const panes = document.getElementById(paneContainerId).querySelectorAll('.section-pane');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove(activeCls));
+    b.classList.add(activeCls);
+    panes.forEach(p => p.classList.toggle('active', p.id === b.dataset.target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+}
+wireTabs(b1Tabs, 'block1', 'active');
+wireTabs(b2Tabs, 'block2', 'exp-active');
+
+// ================= REUSABLE QUIZ BUILDER =================
+function mountQuiz(id, title, qs) {
+  const host = document.getElementById(id);
+  let score = 0; const done = new Set();
+  function render() {
+    score = 0; done.clear();
+    host.innerHTML = `<div class="quiz-header"><h3>📝 ${title}</h3><div style="display:flex;gap:10px;align-items:center;"><span class="formula" style="margin:0;">Score: <strong id="${id}-sc">0</strong>/${qs.length}</span><button class="btn" id="${id}-rs">↺ Retry</button></div></div><div id="${id}-it"></div>`;
+    const box = document.getElementById(id + '-it');
+    qs.forEach((it, qi) => {
+      const d = document.createElement('div'); d.className = 'quiz-item';
+      d.innerHTML = `<div class="quiz-q">${qi+1}. ${it.q}</div><div class="quiz-opts">${it.opts.map((o,oi)=>`<button class="quiz-opt" data-qi="${qi}" data-oi="${oi}">${o}</button>`).join('')}</div><div class="quiz-exp" id="${id}-ex-${qi}"></div>`;
+      box.appendChild(d);
+    });
+    host.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+      const qi = +btn.dataset.qi, oi = +btn.dataset.oi;
+      if (done.has(qi)) return; done.add(qi);
+      const it = qs[qi];
+      host.querySelectorAll(`.quiz-opt[data-qi="${qi}"]`).forEach(b => { if (+b.dataset.oi === it.ans) b.classList.add('correct'); });
+      const ex = document.getElementById(`${id}-ex-${qi}`); ex.style.display = 'block';
+      if (oi === it.ans) { score++; document.getElementById(`${id}-sc`).textContent = score; ex.style.background = 'rgba(52,211,153,0.16)'; ex.style.color = '#a7f3d0'; ex.textContent = '✅ ' + it.exp; }
+      else { btn.classList.add('wrong'); ex.style.background = 'rgba(251,191,36,0.15)'; ex.style.color = '#fde68a'; ex.textContent = 'ℹ️ ' + it.exp; }
+    }));
+    document.getElementById(id + '-rs').addEventListener('click', render);
+  }
+  render();
+}
+
+mountQuiz('ch1-quiz','Ch 1 Quiz: Amplifiers',[
+  {q:'Best biasing method for amplifiers?',opts:['Fixed','Potential divider','Collector','Zero'],ans:1,exp:'Potential divider bias gives maximum stability.'},
+  {q:'CE amplifier phase shift?',opts:['0°','90°','180°','360°'],ans:2,exp:'Inverts input by 180°.'},
+  {q:'Emitter bypass capacitor?',opts:['Cin','Cout','CE','Cc'],ans:2,exp:'CE bypasses AC to ground.'},
+  {q:'Bandwidth gain level?',opts:['50%','70.7%','90%','100%'],ans:1,exp:'0.7071 Gm.'},
+  {q:'Power amplifier coupling?',opts:['RC','Direct','Transformer','Capacitive'],ans:2,exp:'Transformer coupling with heat sinks.'}
+]);
+mountQuiz('ch2-quiz','Ch 2 Quiz: Oscillators',[
+  {q:'Oscillator converts:',opts:['AC→DC','DC→AC','AC→AC','DC→DC'],ans:1,exp:'Generates AC from DC.'},
+  {q:'Feedback used in oscillators?',opts:['Negative','Positive','Zero','None'],ans:1,exp:'Positive feedback sustains oscillation.'},
+  {q:'Each RC section shifts phase by:',opts:['30°','45°','60°','90°'],ans:2,exp:'3×60° = 180°.'},
+  {q:'Uses piezoelectric effect:',opts:['Hartley','RC','Crystal','Astable'],ans:2,exp:'Highest stability.'},
+  {q:'Astable multivibrator wave:',opts:['Sine','Square','Sawtooth','DC'],ans:1,exp:'Continuous square wave.'}
+]);
+mountQuiz('ch3-quiz','Ch 3 Quiz: Inverter & UPS',[
+  {q:'Converts DC to AC:',opts:['Rectifier','Inverter','Amp','Filter'],ans:1,exp:'Inverter.'},
+  {q:'Best wave for medical gear:',opts:['Square','Modified','True sine','Triangle'],ans:2,exp:'Smooth pure sine wave.'},
+  {q:'Simple inverter transformer:',opts:['6-0-6','12-0-12','Auto','IF'],ans:0,exp:'Center-tapped step-up.'},
+  {q:'Zero interruption UPS:',opts:['Offline','Standby','Online','Manual'],ans:2,exp:'Online runs continuously.'},
+  {q:'SMPS stands for:',opts:['Simple','Switched-Mode Power Supply','Solar','Static'],ans:1,exp:'High efficiency & compact.'}
+]);
+mountQuiz('ch4-quiz','Ch 4 Quiz: Radio & TV',[
+  {q:'Analog uses:',opts:['Square','Sine','Pulse','Binary'],ans:1,exp:'Continuous sine waves.'},
+  {q:'FM varies carrier:',opts:['Amplitude','Frequency','Phase','Power'],ans:1,exp:'Frequency modulation.'},
+  {q:'AM receiver IF:',opts:['455 kHz','10.7 MHz','50 Hz','20 kHz'],ans:0,exp:'FM IF = 10.7 MHz.'},
+  {q:'TV video is modulated by:',opts:['FM','AM','PCM','PM'],ans:1,exp:'Video=AM, Audio=FM.'},
+  {q:'Self-lit carbon TV:',opts:['CRT','LCD','OLED','Plasma'],ans:2,exp:'No backlight needed.'}
+]);
+mountQuiz('ch5-quiz','Ch 5 Quiz: Satellite & Mobile',[
+  {q:'Earth → Satellite link:',opts:['Downlink','Uplink','Loop','Echo'],ans:1,exp:'Uplink.'},
+  {q:'GEO orbit altitude:',opts:['2,000 km','10,000 km','36,000 km','100 km'],ans:2,exp:'36,000 km.'},
+  {q:'SMS & GSM began in:',opts:['1G','2G','3G','4G'],ans:1,exp:'Digital 2G.'},
+  {q:'5G multi-antenna tech:',opts:['CRT','Massive MIMO','AM','SMPS'],ans:1,exp:'Boosts reliability.'},
+  {q:'CCTV means:',opts:['Cable TV','Closed-Circuit TV','Cloud TV','Color TV'],ans:1,exp:'Limited closed monitors.'}
+]);
+mountQuiz('ch6-quiz','Ch 6 Quiz: Logic Circuits',[
+  {q:'Boolean Algebra discoverer:',opts:['Ohm','Faraday','George Boole','Henry'],ans:2,exp:'1815–1864.'},
+  {q:'Universal gates:',opts:['AND & OR','NAND & NOR','NOT & OR','XOR'],ans:1,exp:'7400 & 7402.'},
+  {q:'7-segment LED count:',opts:['5','6','7','8'],ans:2,exp:'a through g.'},
+  {q:'Fact-Check: Common Cathode IC?',opts:['7446','7447','7448','7490'],ans:2,exp:'7446/7447 are CA; 7448 is CC.'},
+  {q:'Decade counter IC (0–9):',opts:['7400','7408','7446','7490'],ans:3,exp:'IC 7490.'}
+]);
+mountQuiz('ch7-quiz','Ch 7 Quiz: Computer',[
+  {q:'Math & logic unit:',opts:['CU','ALU','MU','ROM'],ans:1,exp:'ALU.'},
+  {q:'Secondary memory:',opts:['RAM','Cache','SSD','ROM'],ans:2,exp:'HDD/SSD.'},
+  {q:'Intel i7 / AMD Ryzen:',opts:['μC','μP','Sensor','UPS'],ans:1,exp:'Microprocessors.'},
+  {q:'Computer on 1 chip:',opts:['μP','μC','SMPS','Router'],ans:1,exp:'Microcontroller.'},
+  {q:'Washing machine chip:',opts:['Embedded','Supercomputer','UPS','RF'],ans:0,exp:'Embedded system.'}
+]);
+mountQuiz('ch8-quiz','Ch 8 Quiz: Robotics',[
+  {q:'Robot eyes & ears:',opts:['Motors','Sensors','Batteries','Wheels'],ans:1,exp:'Sensors.'},
+  {q:'Human motion sensor:',opts:['PIR','Contact','Sound','LDR'],ans:0,exp:'Passive Infrared.'},
+  {q:'Line follower sensor:',opts:['IR Transceiver','Mic','CRT','Coil'],ans:0,exp:'Tracks line.'},
+  {q:'Wi-Fi + BT + USB-C board:',opts:['ESP32','LM386','7490','BC547'],ans:0,exp:'16 MB flash.'},
+  {q:'Raspberry Pi is a:',opts:['Single-board mini PC','Regulator','Inverter','Motor'],ans:0,exp:'Mini computer.'}
+]);
+mountQuiz('final-quiz','Final Revision Quiz (All 8 Chapters)',[
+  {q:'CE amp phase shift:',opts:['0°','90°','180°','360°'],ans:2,exp:'Ch 1'},
+  {q:'Oscillator feedback:',opts:['Positive','Negative','Zero','None'],ans:0,exp:'Ch 2'},
+  {q:'RC Phase Shift formula:',opts:['1/(2π√LC)','1/(2πRC√6)','1/(0.69RC)','V/R'],ans:1,exp:'Ch 2'},
+  {q:'Zero switch-time UPS:',opts:['Offline','Online','Rectifier','LDR'],ans:1,exp:'Ch 3'},
+  {q:'FM Radio IF:',opts:['455 kHz','10.7 MHz','50 Hz','20 Hz'],ans:1,exp:'Ch 4'},
+  {q:'GPS orbit:',opts:['LEO','MEO','GEO','UHF'],ans:1,exp:'Ch 5'},
+  {q:'7446 & 7447 drive:',opts:['Common Anode','Common Cathode','OLED','LCD'],ans:0,exp:'Ch 6 Fact-Check'},
+  {q:'IC 7490 counts:',opts:['0–15','0–9','0–3','0–7'],ans:1,exp:'Ch 6'},
+  {q:'Manages CPU activities:',opts:['ALU','CU','SSD','LCD'],ans:1,exp:'Ch 7'},
+  {q:'Distance sound sensor:',opts:['LDR','Ultrasonic','PIR','Contact'],ans:1,exp:'Ch 8'}
+]);
+
+// ================= BLOCK 1 ANIMATIONS =================
+const b1AmpC = document.getElementById('b1-amp-canvas'), b1AmpX = b1AmpC.getContext('2d');
+let b1AmpOn = true, b1AmpG = 3, b1AmpP = 0;
+document.getElementById('b1-amp-toggle').addEventListener('click', e => { b1AmpOn = !b1AmpOn; e.target.textContent = b1AmpOn ? 'Signal: ON' : 'Signal: OFF'; });
+document.getElementById('b1-amp-g').addEventListener('input', e => { b1AmpG = +e.target.value; document.getElementById('b1-amp-gval').textContent = b1AmpG.toFixed(1) + '×'; });
+
+const b1OscC = document.getElementById('b1-osc-canvas'), b1OscX = b1OscC.getContext('2d');
+let b1OscM = 'undamped', b1OscP = 0;
+document.querySelectorAll('.b1-osc-m').forEach(b => b.addEventListener('click', () => { b1OscM = b.dataset.m; document.querySelectorAll('.b1-osc-m').forEach(x => x.classList.toggle('active', x === b)); }));
+
+// ================= BLOCK 2 ANIMATIONS =================
+// Exp 1
+const e1C = document.getElementById('e1-canvas'), e1X = e1C.getContext('2d');
+let e1F = 5, e1P = 0;
+document.getElementById('e1-freq').addEventListener('input', e => {
+  e1F = +e.target.value;
+  document.getElementById('e1-fval').textContent = (e1F * 200) + ' Hz';
+  const ok = e1F >= 3 && e1F <= 7;
+  document.getElementById('e1-gain-tag').textContent = ok ? 'Mid-band Gain: High' : 'Roll-off: Lower Gain';
+});
+
+// Exp 2
+const e2C = document.getElementById('e2-canvas'), e2X = e2C.getContext('2d');
+let e2Vol = 0.7, e2P = 0;
+document.getElementById('e2-vol').addEventListener('input', e => { e2Vol = +e.target.value / 100; document.getElementById('e2-vval').textContent = e.target.value + '%'; });
+
+// Exp 3
+const e3C = document.getElementById('e3-canvas'), e3X = e3C.getContext('2d');
+let e3On = true, e3T = 0;
+document.getElementById('e3-mic-btn').addEventListener('click', e => { e3On = !e3On; e.target.textContent = e3On ? '🎤 Speak into Mic: ON' : '🎤 Mic: MUTED'; e.target.className = e3On ? 'btn green' : 'btn'; });
+
+// Exp 4
+const e4C = document.getElementById('e4-canvas'), e4X = e4C.getContext('2d');
+let e4P = 0;
+
+// Exp 5
+const e5C = document.getElementById('e5-canvas'), e5X = e5C.getContext('2d');
+let e5P = 0;
+
+// Exp 6
+const e6C = document.getElementById('e6-canvas'), e6X = e6C.getContext('2d');
+let e6P = 0;
+
+// Exp 7 Calculator
+function calcUPS() {
+  const w = Math.max(1, +document.getElementById('e7-watts').value || 300);
+  const pf = Math.min(1, Math.max(0.5, +document.getElementById('e7-pf').value || 0.8));
+  const va = w / pf;
+  const safe = va * 1.15;
+  const std = safe <= 500 ? 500 : safe <= 600 ? 600 : safe <= 1000 ? 1000 : Math.ceil(safe / 500) * 500;
+  document.getElementById('e7-result').innerHTML = `Base VA = <span class="cyan mono">${va.toFixed(0)} VA</span> • With +15% margin = <span class="amber mono">${safe.toFixed(0)} VA</span> → Recommended: <span class="emerald mono">${std} VA UPS</span>`;
+}
+document.getElementById('e7-calc').addEventListener('click', calcUPS);
+calcUPS();
+
+// Exp 8 FM
+const e8C = document.getElementById('e8-canvas'), e8X = e8C.getContext('2d');
+let e8P = 0;
+
+// Exp 9 Satellite
+const e9C = document.getElementById('e9-canvas'), e9X = e9C.getContext('2d');
+let e9T = 0;
+
+// Exp 10 Universal Gate
+let e10G = 'NAND', e10A = 0, e10B = 0;
+function updE10() {
+  const y = e10G === 'NAND' ? ((e10A & e10B) ? 0 : 1) : ((e10A | e10B) ? 0 : 1);
+  document.getElementById('e10-a').innerHTML = `A: <span class="mono">${e10A}</span>`;
+  document.getElementById('e10-b').innerHTML = `B: <span class="mono">${e10B}</span>`;
+  const el = document.getElementById('e10-y'); el.textContent = y; el.classList.toggle('on', y === 1);
+}
+document.querySelectorAll('.e10-gbtn').forEach(b => b.addEventListener('click', () => { e10G = b.dataset.g; document.querySelectorAll('.e10-gbtn').forEach(x => x.classList.toggle('active', x === b)); updE10(); }));
+document.getElementById('e10-a').addEventListener('click', () => { e10A ^= 1; updE10(); });
+document.getElementById('e10-b').addEventListener('click', () => { e10B ^= 1; updE10(); });
+
+// Exp 11 Decade Counter
+const sMap = {0:['a','b','c','d','e','f'],1:['b','c'],2:['a','b','g','e','d'],3:['a','b','g','c','d'],4:['f','g','b','c'],5:['a','f','g','c','d'],6:['a','f','g','e','c','d'],7:['a','b','c'],8:['a','b','c','d','e','f','g'],9:['a','b','c','d','f','g']};
+let e11V = 0, e11Tm = null;
+function updE11() {
+  const lit = sMap[e11V];
+  ['a','b','c','d','e','f','g'].forEach(s => document.getElementById('e11-' + s).classList.toggle('on', lit.includes(s)));
+  document.getElementById('e11-bcd').textContent = e11V.toString(2).padStart(4, '0');
+  document.getElementById('e11-dec').textContent = e11V;
+}
+document.getElementById('e11-step').addEventListener('click', () => { e11V = (e11V + 1) % 10; updE11(); });
+document.getElementById('e11-reset').addEventListener('click', () => { e11V = 0; updE11(); });
+document.getElementById('e11-play').addEventListener('click', e => {
+  if (e11Tm) { clearInterval(e11Tm); e11Tm = null; e.target.textContent = '▶ Auto (1 Hz)'; }
+  else { e.target.textContent = '⏸ Pause'; e11Tm = setInterval(() => { e11V = (e11V + 1) % 10; updE11(); }, 1000); }
+});
+updE11();
+
+// Exp 12 Hardware Explorer
+document.querySelectorAll('#e12-btns .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#e12-btns .btn').forEach(x => x.classList.toggle('active', x === b));
+  document.getElementById('e12-desc').textContent = b.dataset.info;
+}));
+
+// Exp 14 HWR Canvas
+const e14C = document.getElementById('e14-canvas'), e14X = e14C.getContext('2d');
+let e14P = 0;
+
+// Exp 15 Smart Street Light
+document.getElementById('e15-light').addEventListener('input', e => {
+  const v = +e.target.value;
+  document.getElementById('e15-lval').textContent = v;
+  const dark = v < 350;
+  document.getElementById('e15-led').classList.toggle('on', dark);
+  const st = document.getElementById('e15-status');
+  st.style.color = dark ? '#34d399' : '#94a3b8';
+  st.textContent = dark ? `analogRead(A2) = ${v} < 350 → DARK! Street Light ON` : `analogRead(A2) = ${v} ≥ 350 → DAYLIGHT! Street Light OFF`;
+});
+
+// ================= SINGLE UNIFIED ANIMATION LOOP =================
+function animateAll() {
+  // B1 Amp
+  { const w=b1AmpC.width, h=b1AmpC.height, m=h/2; b1AmpX.clearRect(0,0,w,h); b1AmpX.strokeStyle='#1e293b'; b1AmpX.beginPath(); b1AmpX.moveTo(0,m); b1AmpX.lineTo(w,m); b1AmpX.stroke();
+    if (b1AmpOn) {
+      b1AmpX.strokeStyle='#22d3ee'; b1AmpX.lineWidth=2.5; b1AmpX.beginPath(); for(let x=0;x<w;x++){const y=m-Math.sin(x*0.03+b1AmpP)*12; x?b1AmpX.lineTo(x,y):b1AmpX.moveTo(x,y);} b1AmpX.stroke();
+      b1AmpX.strokeStyle='#34d399'; b1AmpX.lineWidth=3; b1AmpX.beginPath(); for(let x=0;x<w;x++){const y=m+Math.sin(x*0.03+b1AmpP)*12*b1AmpG; x?b1AmpX.lineTo(x,y):b1AmpX.moveTo(x,y);} b1AmpX.stroke();
+    } b1AmpP+=0.06; }
+  // B1 Osc
+  { const w=b1OscC.width, h=b1OscC.height, m=h/2; b1OscX.clearRect(0,0,w,h); b1OscX.strokeStyle='#1e293b'; b1OscX.beginPath(); b1OscX.moveTo(0,m); b1OscX.lineTo(w,m); b1OscX.stroke();
+    b1OscX.strokeStyle=b1OscM==='square'?'#34d399':'#22d3ee'; b1OscX.lineWidth=3; b1OscX.beginPath();
+    for(let x=0;x<w;x++){const t=x*0.025+b1OscP; const y=b1OscM==='undamped'?m-Math.sin(t)*55:b1OscM==='damped'?m-Math.sin(t)*62*Math.exp(-x/w*3):m-(Math.sin(t)>=0?48:-48); x?b1OscX.lineTo(x,y):b1OscX.moveTo(x,y);} b1OscX.stroke(); b1OscP+=0.05; }
+  // E1 CE Amp
+  { const w=e1C.width, h=e1C.height, m=h/2; e1X.clearRect(0,0,w,h); e1X.strokeStyle='#1e293b'; e1X.beginPath(); e1X.moveTo(0,m); e1X.lineTo(w,m); e1X.stroke();
+    const factor = (e1F>=3 && e1F<=7) ? 1 : 0.5;
+    e1X.strokeStyle='#fbbf24'; e1X.lineWidth=2.5; e1X.beginPath(); for(let x=0;x<w;x++){const y=m-Math.sin(x*0.012*e1F+e1P)*16; x?e1X.lineTo(x,y):e1X.moveTo(x,y);} e1X.stroke();
+    e1X.strokeStyle='#34d399'; e1X.lineWidth=3; e1X.beginPath(); for(let x=0;x<w;x++){const y=m+Math.sin(x*0.012*e1F+e1P)*66*factor; x?e1X.lineTo(x,y):e1X.moveTo(x,y);} e1X.stroke(); e1P+=0.05; }
+  // E2 LM386
+  { const w=e2C.width, h=e2C.height, m=h/2; e2X.clearRect(0,0,w,h); e2X.strokeStyle='#1e293b'; e2X.beginPath(); e2X.moveTo(0,m); e2X.lineTo(w,m); e2X.stroke();
+    e2X.strokeStyle='#22d3ee'; e2X.lineWidth=2; e2X.beginPath(); for(let x=0;x<w;x++){const y=m-Math.sin(x*0.04+e2P)*10; x?e2X.lineTo(x,y):e2X.moveTo(x,y);} e2X.stroke();
+    e2X.strokeStyle='#34d399'; e2X.lineWidth=3; e2X.beginPath(); for(let x=0;x<w;x++){const y=m-Math.sin(x*0.04+e2P)*(72*e2Vol); x?e2X.lineTo(x,y):e2X.moveTo(x,y);} e2X.stroke(); e2P+=0.08; }
+  // E3 PA Signal Flow
+  { const w=e3C.width, h=e3C.height, m=h/2; e3X.clearRect(0,0,w,h);
+    const nodes=['🎤 Mic','🎛️ Mixer','⚡ Amp','🔊 Main/Sub'];
+    nodes.forEach((n,i)=>{const nx=90+i*220; e3X.fillStyle='#0f172a'; e3X.strokeStyle=e3On?'#22d3ee':'#334155'; e3X.lineWidth=2; e3X.beginPath(); e3X.roundRect(nx-65,m-26,130,52,10); e3X.fill(); e3X.stroke(); e3X.fillStyle='#fff'; e3X.font='bold 14px system-ui'; e3X.textAlign='center'; e3X.fillText(n,nx,m+5); if(i<3){e3X.strokeStyle='#334155'; e3X.beginPath(); e3X.moveTo(nx+65,m); e3X.lineTo(nx+155,m); e3X.stroke();}});
+    if(e3On){const mv=+document.getElementById('e3-master').value; e3X.fillStyle='#34d399'; for(let i=0;i<3;i++){const px=155+i*220+((e3T*2)%90); e3X.beginPath(); e3X.arc(px,m,4+mv/25,0,Math.PI*2); e3X.fill();} e3T++;} }
+  // E4 RC Osc
+  { const w=e4C.width, h=e4C.height, m=h/2; e4X.clearRect(0,0,w,h); e4X.strokeStyle='#1e293b'; e4X.beginPath(); e4X.moveTo(0,m); e4X.lineTo(w,m); e4X.stroke();
+    e4X.strokeStyle='#34d399'; e4X.lineWidth=3; e4X.beginPath(); for(let x=0;x<w;x++){const y=m-Math.sin(x*0.045+e4P)*62; x?e4X.lineTo(x,y):e4X.moveTo(x,y);} e4X.stroke(); e4P+=0.07; }
+  // E5 Astable
+  { const w=e5C.width, h=e5C.height; e5X.clearRect(0,0,w,h); const s=Math.sin(e5P)>=0;
+    document.getElementById('e5-led1').className = s ? 'led red-on' : 'led';
+    document.getElementById('e5-led2').className = !s ? 'led on' : 'led';
+    e5X.strokeStyle='#f43f5e'; e5X.lineWidth=2.5; e5X.beginPath(); for(let x=0;x<w;x++){const y=42-(Math.sin(x*0.04+e5P)>=0?22:-22); x?e5X.lineTo(x,y):e5X.moveTo(x,y);} e5X.stroke();
+    e5X.strokeStyle='#34d399'; e5X.lineWidth=2.5; e5X.beginPath(); for(let x=0;x<w;x++){const y=118+(Math.sin(x*0.04+e5P)>=0?22:-22); x?e5X.lineTo(x,y):e5X.moveTo(x,y);} e5X.stroke(); e5P+=0.04; }
+  // E6 Inverter
+  { const w=e6C.width, h=e6C.height; e6X.clearRect(0,0,w,h);
+    e6X.strokeStyle='#fbbf24'; e6X.lineWidth=2.5; e6X.beginPath(); for(let x=0;x<w;x++){const y=48-(Math.sin(x*0.03+e6P)>=0?20:-20); x?e6X.lineTo(x,y):e6X.moveTo(x,y);} e6X.stroke();
+    e6X.strokeStyle='#22d3ee'; e6X.lineWidth=3; e6X.beginPath(); for(let x=0;x<w;x++){const y=132-Math.sin(x*0.03+e6P)*42; x?e6X.lineTo(x,y):e6X.moveTo(x,y);} e6X.stroke(); e6P+=0.05; }
+  // E8 FM
+  { const w=e8C.width; e8X.clearRect(0,0,w,190);
+    e8X.strokeStyle='#fbbf24'; e8X.lineWidth=2; e8X.beginPath(); for(let x=0;x<w;x++){const y=40-Math.sin(x*0.025+e8P)*20; x?e8X.lineTo(x,y):e8X.moveTo(x,y);} e8X.stroke();
+    e8X.strokeStyle='#34d399'; e8X.lineWidth=2.5; e8X.beginPath(); let acc=0; for(let x=0;x<w;x++){const m=Math.sin(x*0.025+e8P); acc+=0.14+m*0.09; const y=130-Math.sin(acc)*38; x?e8X.lineTo(x,y):e8X.moveTo(x,y);} e8X.stroke(); e8P+=0.03; }
+  // E9 Satellite
+  { const w=e9C.width, h=e9C.height; e9X.clearRect(0,0,w,h);
+    e9X.strokeStyle='#34d399'; e9X.lineWidth=3; e9X.beginPath(); e9X.arc(w/2,480,320,Math.PI*1.2,Math.PI*1.8); e9X.stroke();
+    e9X.fillStyle='#fbbf24'; e9X.fillRect(w/2-28,28,56,22); e9X.fillStyle='#fff'; e9X.font='bold 12px system-ui'; e9X.textAlign='center'; e9X.fillText('🛰️ Satellite',w/2,18);
+    e9X.fillStyle='#22d3ee'; e9X.fillText('TX Station',160,185); e9X.fillStyle='#34d399'; e9X.fillText('RX Station',w-160,185);
+    e9X.strokeStyle='#334155'; e9X.setLineDash([6,6]); e9X.beginPath(); e9X.moveTo(160,165); e9X.lineTo(w/2-20,50); e9X.lineTo(w-160,165); e9X.stroke(); e9X.setLineDash([]);
+    const u=(e9T%120)/120; e9X.fillStyle='#22d3ee'; e9X.beginPath(); e9X.arc(160+(w/2-180)*u,165-115*u,6,0,Math.PI*2); e9X.fill();
+    e9X.fillStyle='#34d399'; e9X.beginPath(); e9X.arc(w/2+20+(w/2-180)*u,50+115*u,6,0,Math.PI*2); e9X.fill(); e9T+=1.5; }
+  // E14 HWR
+  { const w=e14C.width, h=e14C.height, m=h/2; e14X.clearRect(0,0,w,h); e14X.strokeStyle='#1e293b'; e14X.beginPath(); e14X.moveTo(0,m); e14X.lineTo(w,m); e14X.stroke();
+    e14X.strokeStyle='#34d399'; e14X.lineWidth=2.5; e14X.beginPath(); for(let x=0;x<w;x++){const y=m-Math.sin(x*0.035+e14P)*60; x?e14X.lineTo(x,y):e14X.moveTo(x,y);} e14X.stroke();
+    e14X.strokeStyle='#f43f5e'; e14X.lineWidth=3.5; e14X.beginPath(); for(let x=0;x<w;x++){const s=Math.sin(x*0.035+e14P); const y=m-(s>0?s*58:0); x?e14X.lineTo(x,y):e14X.moveTo(x,y);} e14X.stroke(); e14P+=0.05; }
+
+  requestAnimationFrame(animateAll);
+}
+window.onload = () => animateAll();
+</script>
+</body>
+</html>
